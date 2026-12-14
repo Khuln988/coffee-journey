@@ -7,19 +7,19 @@
   <meta name="description" content="SWE334 хичээлээс сурсан зүйлс, хамгийн их гацсан алдаа, дараагийн алхам ба кофе хандивын хэсэг.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="coffee.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="coffee-bag.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Үндсэн цэс">
-      <a class="brand" href="#top">Хулан<span>.</span></a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Х</span>ХУЛАН</a>
       <ul class="nav-links">
         <li><a href="#journey">Аялал</a></li>
         <li><a href="#bug">Алдаа</a></li>
         <li><a href="#next">Дараагийн алхам</a></li>
-        <li><a href="#coffee" class="nav-cta">Кофе ☕</a></li>
+        <li><a href="#coffee" class="nav-cta">Кофе авч өгөх</a></li>
       </ul>
     </nav>
   </header>
@@ -27,163 +27,177 @@
   <main id="top">
     <!-- 01 Нүүр хэсэг -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-title-wrap">
-          <p class="eyebrow">Хатанбаатар Хулан · SWE334</p>
-          <h1 id="hero-title">
-            <span class="outline">Миний</span>
-            <span class="solid">Аялал</span>
-          </h1>
-          <ul class="hero-stats" aria-label="Товч тоо баримт">
-            <li><strong>14</strong><span>шат</span></li>
-            <li><strong>7</strong><span>сурсан зүйл</span></li>
-            <li><strong>1</strong><span>live сайт</span></li>
-          </ul>
+      <img class="hero-bg" src="hero-moor.svg" width="1600" height="900"
+           alt="Үдшийн бүрийд үүлэрхэг тэнгэрийн доор цонхоо асаасан ганц байшинтай тал нутаг">
+      <div class="hero-content">
+        <p class="mono eyebrow">Хатанбаатар Хулан · SWE334 Интернэт програмчлал · 2026 намар</p>
+        <h1 id="hero-title">Санаанаас линк хүртэл удаан, гүн сурсан нэг улирал</h1>
+        <div class="hero-row">
+          <p class="hero-lead">Энэ хичээл надад толгойд байсан санаагаа бусад хүн линкээр нь нээгээд ашиглаж чаддаг бодит вэб болгох итгэлийг өгсөн.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#journey">Аяллыг үзэх <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#coffee">Кофе авч өгөх <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-
-        <img class="hero-img" src="coffee.svg" width="480" height="360"
-             alt="Тавагтай цагаан аяганаас кофе цацарч, уур савсаж буй дүрслэл">
-
-        <div class="hero-side">
-          <h2>Санаагаа вэб болгох итгэл</h2>
-          <p>Энэ хичээл надад толгойд байсан санаагаа бусад хүн линкээр нь нээгээд ашиглаж чаддаг бодит вэб болгох итгэлийг өгсөн.</p>
-          <a class="btn btn-gold" href="#coffee">Кофе авч өгөх <span class="btn-arrow" aria-hidden="true">↗</span></a>
-        </div>
+        <dl class="stats">
+          <div><dt class="mono">Нийт шат</dt><dd>14</dd></div>
+          <div><dt class="mono">Сонгосон</dt><dd>7 шат</dd></div>
+          <div><dt class="mono">Live төсөл</dt><dd>BookIt · Портфолио</dd></div>
+          <div><dt class="mono">Хичээл дууссан</dt><dd>2026 оны 12-р сар</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Гүйдэг тууз -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Supabase</span><span>GitHub</span><span>Vercel</span><span>Хүртээмж</span>
-        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Supabase</span><span>GitHub</span><span>Vercel</span><span>Хүртээмж</span>
-      </div>
-    </div>
-
     <!-- 02 Миний аялал -->
-    <section id="journey" class="block cream" aria-labelledby="journey-title">
+    <section id="journey" class="block" aria-labelledby="journey-title">
       <div class="container">
-        <div class="journey-intro">
-          <div>
-            <p class="label">Миний аялал</p>
-            <h2 id="journey-title" class="big-title">Хичээлээс сурсан гол зүйлс</h2>
-            <p class="section-sub">14 шатнаас надад хамгийн их зүйл өгсөн 7 шат. Картууд JavaScript массиваас <code>forEach</code>-ээр үүсдэг.</p>
+        <div class="feature">
+          <div class="feature-left">
+            <p class="mono kicker">02 · Миний аялал</p>
+            <h2 id="journey-title" class="title">Нэг шат, удаан шингээсэн</h2>
+            <p class="accent">Онцлох шат: 9 · Deploy</p>
+            <p class="muted">Кодоо өөрийн компьютерээс гаргаж, хэн ч нээж болох линк болгосон мөч хамгийн их сэтгэлд үлдсэн.</p>
+            <p class="big-num"><span class="mono">Шат</span>14</p>
+            <dl class="meta">
+              <div><dt class="mono">Хэл</dt><dd>HTML · CSS · JS</dd></div>
+              <div><dt class="mono">Хэрэгсэл</dt><dd>React · Supabase · Vercel</dd></div>
+            </dl>
           </div>
-          <div class="collage">
-            <img class="c-tall" src="iced-latte.svg" width="300" height="420" alt="Мөстэй латте шилэн аяганд">
-            <img src="latte-art.svg" width="300" height="200" alt="Зүрхэн хээтэй латте дээрээс харсан байдал">
-            <img src="beans-cup.svg" width="300" height="200" alt="Кофены үрийн дунд байрлах хар аяга кофе">
+
+          <img class="feature-img" src="coffee-bag.svg" width="320" height="460"
+               alt="«Хулан · Аялал 14» гэсэн шошготой крафт цаасан кофены уут">
+
+          <div class="notes-wrap">
+          <dl class="notes">
+            <div>
+              <dt class="mono">Хамгийн хэцүү</dt>
+              <dd>Supabase-ийн RLS бодлого. Нэг мөр буруу бичихэд бүх өгөгдөл нээлттэй үлддэг.</dd>
+            </div>
+            <div>
+              <dt class="mono">Хамгийн дуртай</dt>
+              <dd>Canvas дээр пиксел тоглоом зурж, портфолиогоо аялал болгосон нь.</dd>
+            </div>
+            <div>
+              <dt class="mono">Дахин хэрэглэх</dt>
+              <dd>Mobile-first бичиж, семантик тагаар эхлэх зуршил.</dd>
+            </div>
+          </dl>
+          <a class="mono link-line" href="#journey-list">Бүх шатыг үзэх ↓</a>
           </div>
         </div>
+
         <div id="journey-list" class="journey-grid"></div>
       </div>
     </section>
 
     <!-- 03 Хамгийн их гацсан алдаа -->
-    <section id="bug" class="block dark" aria-labelledby="bug-title">
+    <section id="bug" class="block block-alt" aria-labelledby="bug-title">
       <div class="container">
-        <p class="label label-gold">Хамгийн их гацсан алдаа</p>
-        <h2 id="bug-title" class="big-title">Push хийсэн ч сайт шинэчлэгдээгүй</h2>
-        <p class="bug-lead">
+        <p class="mono kicker">03 · Хамгийн их гацсан алдаа</p>
+        <h2 id="bug-title" class="title">Push хийсэн ч сайт шинэчлэгдээгүй</h2>
+        <p class="muted lead-narrow">
           BookIt төслөө GitHub руу push хийхэд Vercel автоматаар deploy хийх ёстой байсан.
           Гэтэл код маань зөв ажилладаг байхад live сайт хуучнаараа, deployment-ийн жагсаалтад
           «Blocked» гэж харагдаад байсан. Би эхлээд кодоо буруу гэж бодоод React компонентуудаа удаан ухсан.
         </p>
         <ol class="steps">
           <li>
+            <p class="mono">Алхам 01</p>
             <h3>Шинж тэмдэг</h3>
             <p>Local дээр ажилладаг, интернэтэд шинэчлэгдэхгүй. Build алдаа гараагүй. Тэгэхээр асуудал код биш байж магадгүй.</p>
           </li>
           <li>
+            <p class="mono">Алхам 02</p>
             <h3>Давхарга</h3>
             <p>Браузер, React, Supabase гурав зөв ажиллаж байсан. Үлдсэн нь Git → Vercel гэсэн deploy давхарга.</p>
           </li>
           <li>
+            <p class="mono">Алхам 03</p>
             <h3>Алдааны мэдээлэл</h3>
             <p>Blocked deployment-ийг нээхэд commit хийсэн хүний имэйл таарахгүй гэсэн. <code>git log --format="%ae"</code> өөр имэйл харуулсан.</p>
           </li>
           <li>
+            <p class="mono">Алхам 04</p>
             <h3>Засвар ба шалгалт</h3>
             <p><code>git config user.email</code>-ийг GitHub-ийнхаа имэйлээр сольж, дахин push хийсэн. Deployment «Ready» болсон.</p>
           </li>
         </ol>
-        <p class="lesson">
-          <strong>Сургамж:</strong> «Ажиллахгүй байна» гэхээр шууд код руу орохгүй, эхлээд аль давхаргад
-          асуудал байгааг олох хэрэгтэй. Миний алдаа кодонд огт байгаагүй.
-        </p>
+        <blockquote class="lesson">
+          <p>«Ажиллахгүй байна» гэхээр шууд код руу орохгүй, эхлээд аль давхаргад асуудал байгааг олох хэрэгтэй. Миний алдаа кодонд огт байгаагүй.</p>
+        </blockquote>
       </div>
     </section>
 
     <!-- 04 Дараагийн алхам -->
-    <section id="next" class="block cream" aria-labelledby="next-title">
+    <section id="next" class="block" aria-labelledby="next-title">
       <div class="container">
-        <p class="label">Дараагийн алхам</p>
-        <h2 id="next-title" class="big-title">Цаашид юу хийх вэ</h2>
-        <ul class="next-list">
+        <p class="mono kicker">04 · Дараагийн алхам</p>
+        <h2 id="next-title" class="title">Цаашид юу хийх вэ</h2>
+        <ol class="next-list">
           <li>
-            <span class="icon-badge" aria-hidden="true">🧪</span>
+            <p class="roman" aria-hidden="true">I</p>
             <h3>TypeScript ба тест</h3>
             <p>BookIt-ийн захиалгын логикийг TypeScript руу шилжүүлж, Vitest-ээр тест бичнэ. Ингэвэл засвар хийх бүрт айхгүй болно.</p>
           </li>
           <li>
-            <span class="icon-badge" aria-hidden="true">🚀</span>
+            <p class="roman" aria-hidden="true">II</p>
             <h3>BookIt-ийг бодит хэрэглэгчид гаргах</h3>
             <p>Өөрийн домэйн холбож, QPay төлбөр нэмээд танил салон, эмнэлэгт туршуулна.</p>
           </li>
           <li>
-            <span class="icon-badge" aria-hidden="true">🎮</span>
+            <p class="roman" aria-hidden="true">III</p>
             <h3>Canvas тоглоомоо гүнзгийрүүлэх</h3>
             <p>Портфолиогийнхоо пиксел тоглоомд шинэ түвшин, дуу, утсан дээрх удирдлагыг сайжруулна.</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
     <!-- 05 Надад кофе аваад өгөөч -->
-    <section id="coffee" class="block coffee" aria-labelledby="coffee-title">
+    <section id="coffee" class="block block-alt" aria-labelledby="coffee-title">
       <div class="container">
-        <p class="label label-gold">Дэмжлэг</p>
-        <h2 id="coffee-title" class="big-title">Надад кофе аваад өгөөч</h2>
-        <p class="section-sub">Энэ хуудас танд хэрэгтэй санагдсан бол нэг аяга кофегоор дэмжээрэй. Төлбөр одоогоор холбогдоогүй, зөвхөн дэмжлэгийн самбар.</p>
+        <p class="mono kicker">05 · Дэмжлэг</p>
+        <h2 id="coffee-title" class="title">Надад кофе аваад өгөөч</h2>
+        <p class="muted lead-narrow">Энэ хуудас танд хэрэгтэй санагдсан бол нэг аяга кофегоор дэмжээрэй. Төлбөр одоогоор холбогдоогүй, зөвхөн дэмжлэгийн самбар.</p>
 
         <div class="coffee-grid">
           <form id="coffee-form" class="coffee-form" novalidate>
             <fieldset class="cups">
-              <legend>Хэдэн кофе вэ?</legend>
+              <legend class="mono">Хэдэн кофе вэ?</legend>
               <div class="cup-buttons">
                 <button type="button" class="cup-btn" data-cups="1" aria-pressed="true">
-                  <span class="cup-icon" aria-hidden="true">☕</span>1 кофе<small>5,000₮</small>
+                  <span class="cup-count">1</span><span class="mono">кофе</span><small>5,000₮</small>
                 </button>
                 <button type="button" class="cup-btn" data-cups="2" aria-pressed="false">
-                  <span class="cup-icon" aria-hidden="true">☕☕</span>2 кофе<small>10,000₮</small>
+                  <span class="cup-count">2</span><span class="mono">кофе</span><small>10,000₮</small>
                 </button>
                 <button type="button" class="cup-btn" data-cups="4" aria-pressed="false">
-                  <span class="cup-icon" aria-hidden="true">☕☕☕☕</span>4 кофе<small>20,000₮</small>
+                  <span class="cup-count">4</span><span class="mono">кофе</span><small>20,000₮</small>
                 </button>
               </div>
             </fieldset>
 
             <div class="field">
-              <label for="donor-name">Таны нэр <span aria-hidden="true">*</span></label>
+              <label for="donor-name" class="mono">Таны нэр *</label>
               <input id="donor-name" name="name" type="text" maxlength="40" autocomplete="name"
                      required aria-describedby="name-error">
               <p id="name-error" class="error" role="alert"></p>
             </div>
 
             <div class="field">
-              <label for="donor-message">Мессеж (заавал биш)</label>
+              <label for="donor-message" class="mono">Мессеж (заавал биш)</label>
               <textarea id="donor-message" name="message" rows="3" maxlength="200"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-gold btn-wide" id="donate-btn">Хандивлах · 5,000₮</button>
+            <button type="submit" class="btn btn-light btn-wide" id="donate-btn">Хандивлах · 5,000₮</button>
             <p id="thanks" class="thanks" role="status" aria-live="polite"></p>
           </form>
 
           <div class="board">
-            <h3>Дэмжигчдийн самбар</h3>
+            <h3 class="mono">Дэмжигчдийн самбар</h3>
             <p id="total" class="total">☕ 0 кофе · 0₮</p>
             <ul id="supporters" class="supporters"></ul>
-            <p id="empty" class="empty">Анхны дэмжигч нь та болоорой!</p>
+            <p id="empty" class="empty">Анхны дэмжигч нь та болоорой.</p>
           </div>
         </div>
       </div>
@@ -191,9 +205,11 @@
   </main>
 
   <footer class="site-footer">
-    <p class="footer-brand">Хулан<span>.</span></p>
-    <p>© 2026 Хатанбаатар Хулан · SWE334 Интернэт програмчлал · СЭЗИС</p>
-    <p><a href="https://portfolio-five-theta-hc4ghzeuww.vercel.app">Портфолио</a> · <a href="https://github.com/Khuln988">GitHub</a></p>
+    <div class="container footer-inner">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">Х</span>ХУЛАН</p>
+      <p class="mono">© 2026 Хатанбаатар Хулан · СЭЗИС · SWE334</p>
+      <p class="mono"><a href="https://portfolio-five-theta-hc4ghzeuww.vercel.app">Портфолио</a> · <a href="https://github.com/Khuln988">GitHub</a></p>
+    </div>
   </footer>
 
   <script src="script.js"></script>

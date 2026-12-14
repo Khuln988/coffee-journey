@@ -73,18 +73,13 @@ git push origin main  # → Vercel auto deploy`
 
 const journeyList = document.getElementById("journey-list");
 
-STAGES.forEach((s) => {
+STAGES.forEach((s, i) => {
   const card = document.createElement("article");
   card.className = "stage-card";
 
-  const icon = document.createElement("span");
-  icon.className = "icon-badge";
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = s.icon;
-
   const tag = document.createElement("p");
-  tag.className = "stage-tag";
-  tag.textContent = s.stage;
+  tag.className = "stage-tag mono";
+  tag.textContent = `${String(i + 1).padStart(2, "0")} / ${s.stage}`;
 
   const h3 = document.createElement("h3");
   h3.textContent = s.title;
@@ -97,7 +92,7 @@ STAGES.forEach((s) => {
   code.textContent = s.code;
   pre.append(code);
 
-  card.append(icon, tag, h3, p, pre);
+  card.append(tag, h3, p, pre);
   journeyList.append(card);
 });
 
