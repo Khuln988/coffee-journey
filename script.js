@@ -2,6 +2,7 @@
 const STAGES = [
   {
     stage: "1 · HTML",
+    icon: "🧱",
     title: "Семантик бүтэц",
     learned: "div-ээр бүхнийг хийхийн оронд header, main, section, footer ашиглавал код уншигдахад амар, screen reader ч зөв ойлгодог гэдгийг мэдсэн.",
     code: `<main>
@@ -12,6 +13,7 @@ const STAGES = [
   },
   {
     stage: "1 · CSS",
+    icon: "🎨",
     title: "Mobile-first ба Grid",
     learned: "Эхлээд утсанд зориулж бичээд, том дэлгэцэд media query-гээр багана нэмэх нь эсрэгээрээ хийхээс хамаагүй цэвэр болдог.",
     code: `.grid { display: grid; gap: 1rem; }
@@ -21,6 +23,7 @@ const STAGES = [
   },
   {
     stage: "2 · JavaScript",
+    icon: "⚡",
     title: "DOM ба үйл явдал",
     learned: "Хуудсыг гараар бичихгүйгээр өгөгдлөөс үүсгэж, товч дарахад хариу үйлдэл хийлгэж сурсан. Хэрэглэгчийн текстийг textContent-оор харуулах нь XSS-ээс хамгаалдаг.",
     code: `items.forEach(item => {
@@ -31,6 +34,7 @@ const STAGES = [
   },
   {
     stage: "3 · React",
+    icon: "⚛️",
     title: "Компонент ба state",
     learned: "BookIt-ийг React-аар бүтээхдээ UI-г жижиг компонентуудад хувааж, state өөрчлөгдөхөд дэлгэц өөрөө шинэчлэгддэгийг ойлгосон.",
     code: `const [cups, setCups] = useState(1);
@@ -40,6 +44,7 @@ const STAGES = [
   },
   {
     stage: "Өгөгдлийн сан",
+    icon: "🗄️",
     title: "Supabase ба RLS",
     learned: "Хүснэгтээ нийтэд нээлттэй API болгохоос өмнө Row Level Security-гээр хэн юуг харахыг заавал хязгаарлах хэрэгтэйг BookIt дээр туршиж мэдсэн.",
     code: `create policy "own bookings"
@@ -48,6 +53,7 @@ using (auth.uid() = owner_id);`
   },
   {
     stage: "9 · Deploy",
+    icon: "🚀",
     title: "GitHub + Vercel",
     learned: "Push хийх бүрт сайт автоматаар шинэчлэгддэг болгосон. Нууц түлхүүрийг кодонд биш, environment variable-д хадгалдаг болсон.",
     code: `git add .
@@ -56,6 +62,7 @@ git push origin main  # → Vercel auto deploy`
   },
   {
     stage: "11 · Хүртээмж",
+    icon: "♿",
     title: "Бүх хүнд зориулсан вэб",
     learned: "Зураг бүрт alt, input бүрт label өгөх, товчны төлөвийг aria-pressed-ээр хэлэх нь жижиг ажил ч олон хүнд том ялгаа гаргадаг.",
     code: `<label for="name">Таны нэр</label>
@@ -69,6 +76,11 @@ const journeyList = document.getElementById("journey-list");
 STAGES.forEach((s) => {
   const card = document.createElement("article");
   card.className = "stage-card";
+
+  const icon = document.createElement("span");
+  icon.className = "icon-badge";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = s.icon;
 
   const tag = document.createElement("p");
   tag.className = "stage-tag";
@@ -85,7 +97,7 @@ STAGES.forEach((s) => {
   code.textContent = s.code;
   pre.append(code);
 
-  card.append(tag, h3, p, pre);
+  card.append(icon, tag, h3, p, pre);
   journeyList.append(card);
 });
 
